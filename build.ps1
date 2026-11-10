@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('setup', 'split', 'verify', 'match', 'test', 'check')]
+    [ValidateSet('setup', 'split', 'verify', 'overlays', 'afile', 'match', 'test', 'check')]
     [string]$Task = 'check'
 )
 $ErrorActionPreference = 'Stop'

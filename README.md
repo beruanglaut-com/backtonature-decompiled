@@ -4,30 +4,33 @@ A matching decompilation of **Harvest Moon: Back to Nature** for the original
 PlayStation (USA, `SLUS-01115`).
 
 The C in `src/` compiles, with the game's own 1999 compiler, back into a
-`SLUS_011.15` executable that is **byte-identical** to the retail one. Every
-function is checked against the retail instructions, and the whole executable
-is checked against the retail file.
+`SLUS_011.15` executable and all **13 code overlays in `A_FILE.BIN`** that
+are byte-identical to retail. Main-executable functions are checked against
+retail instructions; the executable and every overlay also have whole-file
+verification gates.
 
-> **This repository contains no game data.** There is no executable, disc image,
-> text, graphics, audio or disassembly of the game here, and no Sony SDK files.
-> You need your own legally obtained copy of the game and your own PSY-Q SDK.
-> Everything game-derived is generated locally from your copy and is ignored
-> by git.
+> No executables, disc images, standalone game assets, reference disassembly
+> or Sony SDK files are distributed here. The reconstructed overlay C includes
+> its embedded program tables and text constants. You need your own legally
+> obtained game and PSY-Q SDK; extracted files and build outputs stay local
+> and are ignored by git.
 
 ## Status
 
 | | |
 |---|---|
 | Target | `SLUS_011.15`, sha1 `07fbcffbdd96080d39939e569f84abe76b9d1039` |
-| Result | byte-identical rebuild of the main executable |
-| C functions | 461 matched by the per-function gate |
+| Result | byte-identical main executable and all 13 code overlays |
+| Main C functions | 461 matched by the per-function gate |
 | Assembly | `start` and `stup1` (Sony CRT0 bootstrap fragments that GCC 2.95 cannot emit), plus one rodata blob pulled from the split |
-| Not covered | the PSY-Q runtime libraries linked into the executable (kept as split assembly from your copy), and the code overlays in `A_FILE.BIN` |
+| Overlays | 75 C translation units; original link order, BSS layout and alignment filler preserved |
+| Runtime libraries | PSY-Q code linked into the main executable remains split assembly from your copy |
 
 The ten `src/*.c` files are unity-build entry points. Each includes its domain
 modules in the original function order, which preserves the translation-unit
 boundaries the matching depends on. Compile those ten files, not the modules
-on their own.
+on their own. Overlay `.c` files are separate translation units, built in the
+order recorded in `config/overlays.json`.
 
 ## Source layout
 
@@ -42,12 +45,18 @@ on their own.
 | `src/text/` | dialog rendering, text layout, text bank layout |
 | `src/ui/` | windows, menus, loading screens, UI text |
 | `src/game/` | flags, state, tables, gameplay helpers |
+| `src/overlays/farm/` | farm logic, grouped into animals, event, field, menu, people and world |
+| `src/overlays/minigames/mg1/` through `mg5/` | the five minigame images |
+| `src/overlays/title/`, `credits/`, `save_load/` | title screen, staff roll and save/load images |
+| `src/overlays/debug/` | jump menu, PDA sample, settings and memory-card utilities |
+| `include/overlays/` | overlay headers, shared types and declarations for main-executable imports |
 | `include/` | shared types; `include/game/` and siblings hold domain types |
 | `include/private/` | per-unit declarations, typed views, retail ABI names |
 | `include/psyq_*.h` | minimal PSY-Q-compatible interface declarations (see `NOTICE.md`) |
 | `asm/nonmatchings/crt0/` | the two hand-kept assembly fragments |
 | `config/`, `symbols/` | splat configuration, symbol addresses, linker layout |
-| `tools/`, `tests/` | build, matching and text-bank tools, with their tests |
+| `tools/`, `tests/` | build, matching, archive and text-bank tools, with their tests |
+| `tools/overlays/` | overlay compiler/linker driver, PSYLINK BSS pass and pinned maspsx |
 | `docker/` | the toolchain image |
 
 Readable names map to the original linker symbols through
@@ -60,10 +69,12 @@ their offset names; an unknown meaning is not guessed.
 1. **The game.** A raw `.bin` (Mode 2/2352) dump of the US disc,
    *Harvest Moon: Back to Nature* (USA), `SLUS-01115`. A good dump of the
    single-track image has sha1 `cb26381fa1336bdd15f07469e59f1143ccf37b03`.
-   All the build really needs is the `SLUS_011.15` file on that disc, which
+   The default build needs only the `SLUS_011.15` file on that disc, which
    must hash to the sha1 in the Status table above. Translated or patched
-   copies will not match.
+   copies will not match. Repacking `A_FILE.BIN` also needs the original
+   `A_FILE.BIN` and `A_FILE.HDT` copied into `baserom/`.
 2. **The PSY-Q 4.6 SDK**, specifically `BIN/CC1PSX.EXE` and `BIN/CPPPSX.EXE`.
+   Include the SDK's `INCLUDE/` tree as well; overlays compile against those headers.
    This is the compiler the game was built with
    (`GNU C 2.95.2 19991024 BUILD 4.0.0030 (PSX)`). It is not distributed here.
 3. **Docker**, used to run the Linux toolchain on any host:
@@ -128,15 +139,17 @@ gitignored.
 
 | Target | What it does |
 |---|---|
-| `make verify` | builds `build/SLUS_011.15` and byte-compares it with the baserom |
-| `make match` | compiles every unit and checks each C function against the retail instructions |
+| `make verify` | builds and verifies the main executable and all 13 overlays |
+| `make overlays` | builds `build/overlays/` images and checks each retail SHA-1 |
+| `make afile` | replaces the 13 code members in your original archive; writes `build/A_FILE.BIN` and `.HDT` |
+| `make match` | compiles every main unity unit and checks its C functions against retail instructions |
 | `make test` | runs the Python unit tests |
-| `make check` | all of the above, plus forward-declaration and standalone-header checks |
+| `make check` | verify + match + tests + forward-declaration and standalone-header checks |
 | `make fndiff FUNC=<name>` | per-function assembly diff via asm-differ |
 | `make split` | re-run splat after changing `config/` or `symbols/` |
 | `make clean` / `make distclean` | remove build output / also remove the split |
 
-On Windows, `.\build.ps1 check` (or `setup`, `verify`, `match`, `test`) wraps
+On Windows, `.\build.ps1 check` (or `setup`, `verify`, `overlays`, `afile`, `match`, `test`) wraps
 the same commands. CMake offers the same targets
 (`cmake -S . -B build/cmake -G Ninja && cmake --build build/cmake --target check`)
 but must run inside the container. It delegates to Make. A modern host
@@ -149,6 +162,36 @@ expected: 07fbcffbdd96080d39939e569f84abe76b9d1039  (baserom)
 built   : 07fbcffbdd96080d39939e569f84abe76b9d1039  (build)
 OK: byte-identical
 ```
+
+## Overlay build and archive layout
+
+`make verify` and `make check` include the overlays. Each image is linked at
+its original load address (`0x800B7E20`, or `0x8012DDE8` for save/load and the
+settings window), padded to whole 2048-byte sectors and checked against its
+retail SHA-1. A mismatch fails the build. Original archive names and member
+indices stay in `config/overlays.json` and `config/afile_members.txt`, independently
+of the readable source directory names.
+
+The overlay compiler uses your PSY-Q compiler and SDK headers. Header filenames
+are normalized locally under `build/overlays/sdk/`. The imported declarations
+under `include/overlays/main/` describe the donor's ABI; the linker resolves them
+to this repository's main ELF through the retail symbol map and the explicit
+aliases in `config/overlay_imports.json`. These headers are separate from the
+main unity-build headers. The overlay-only maspsx version and BSS pass preserve
+the donor's compiler behavior without changing the main build's compiler path.
+
+To rebuild the archive, first copy the original `A_FILE.BIN` and `A_FILE.HDT`
+from your disc into `baserom/`, then run:
+
+```sh
+./docker/cmd.sh make afile
+```
+
+This keeps all non-code members from your own archive and replaces only the 13
+code overlays. For an unmodified build, both output archive files must compare
+byte for byte with the originals. Embedded overlay text constants are currently
+part of their C units; the main text-bank editor below handles the executable's
+text bank only.
 
 ## Editing the text bank
 
@@ -180,9 +223,8 @@ executable, so `make verify` will then report a mismatch. That is expected.
 
 ## Building a playable disc image (BIN/CUE)
 
-The repository has no script for this on purpose: it would have to read and
-redistribute files from your disc. The steps are simple to do by hand with
-the `mkpsxiso` tools already installed in the image:
+Disc assembly uses the `mkpsxiso` tools already installed in the image.
+The steps below work with files extracted locally from your own disc:
 
 1. **Unpack your own disc** into a working folder, outside this repository or
    under a gitignored path such as `build/`:
@@ -193,14 +235,16 @@ the `mkpsxiso` tools already installed in the image:
 
    `layout.xml` records every file and the volume metadata. `-l` pins each file
    to its original LBA, which the game's sector-based loader relies on.
-2. **Replace the executable** with your build:
+2. **Replace the executable and archive** with your builds (run `make afile`
+   first for the archive):
 
    ```sh
    ./docker/cmd.sh cp build/SLUS_011.15 build/disc/SLUS_011.15
+   ./docker/cmd.sh cp build/A_FILE.BIN build/A_FILE.HDT build/disc/
    ```
 
-   Do not change its size. The layout and the other files (`A_FILE.BIN`,
-   `A_FILE.HDT`, XA/STR media and so on) stay exactly as dumped.
+   Keep the original file sizes and sector layout. XA/STR media and the other
+   files stay exactly as dumped.
 3. **Rebuild the image:**
 
    ```sh
@@ -218,7 +262,9 @@ it contains the game.
 
 - **[coalslav/hmbtn-decomp](https://github.com/coalslav/hmbtn-decomp)** (CC0
   1.0). Function implementations, type definitions, symbol names and source
-  organization came from this project. The full list is in
+  organization came from this project. All 13 overlays and their compiler
+  support were imported from donor revision `a2dd23e4554154bb34a4c8a09d1a74b4039028dc`,
+  then reorganized while preserving their translation units. The full list is in
   [`NOTICE.md`](NOTICE.md).
 - The splat, spimdisasm, maspsx, wibo, asm-differ, m2c, decomp-permuter,
   objdiff and mkpsxiso projects, used in the toolchain image.
@@ -234,5 +280,6 @@ Interactive Entertainment. *Harvest Moon: Back to Nature* is © Marvelous Inc.
 Natsume Inc. PlayStation and PSY-Q are trademarks of Sony Interactive
 Entertainment.
 
-No copyrighted game assets, executables, text, disassembly or SDK files are
-included. See [`NOTICE.md`](NOTICE.md) for exactly what the license covers.
+No game executables, standalone assets, reference disassembly or SDK files are
+included. Embedded program data and text in the reconstructed C remain subject
+to the game owners' rights. See [`NOTICE.md`](NOTICE.md) for exactly what the license covers.

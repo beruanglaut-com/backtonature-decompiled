@@ -1,0 +1,334 @@
+[
+  {
+    "name": "08_DEBUG",
+    "directory": "debug/menu",
+    "file": "08_DEBUG.bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "debug.c"
+    ],
+    "gaps": [
+      {
+        "source": "debug.c",
+        "section": ".rodata",
+        "bytes": [
+          120,
+          70,
+          69
+        ]
+      }
+    ],
+    "sha1": "db326272a61cdddfee55837d3dc3c8f8849d497d"
+  },
+  {
+    "name": "10_PdaSamp",
+    "directory": "debug/pda",
+    "file": "10_PdaSamp.bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "pdasamp.c"
+    ],
+    "gaps": [
+      {
+        "source": "pdasamp.c",
+        "section": ".rodata",
+        "bytes": [
+          44,
+          13,
+          10
+        ]
+      }
+    ],
+    "sha1": "5bd53acbc7123d550a1e663491dcd25e47725f27"
+  },
+  {
+    "name": "11_GF_FARM",
+    "directory": "farm",
+    "file": "11_GF_FARM.bin",
+    "address": "0x800B7E20",
+    "own_commons": true,
+    "sources": [
+      "header.c",
+      "farm_main.c",
+      "farm_load.c",
+      "farm_probe.c",
+      "world/weather.c",
+      "world/clock.c",
+      "farm_frame.c",
+      "people/villager.c",
+      "people/player.c",
+      "demo.c",
+      "animals/animals.c",
+      "animals/animal_actions.c",
+      "picture_cells.c",
+      "field/field.c",
+      "world/scene_view.c",
+      "event/event_request.c",
+      "world/scene.c",
+      "world/clock_events.c",
+      "animals/livestock.c",
+      "animals/chicken.c",
+      "event/event_script.c",
+      "event/event_commands.c",
+      "farm_data.c",
+      "event/cue_history.c",
+      "estate.c",
+      "menu/menus.c",
+      "menu/item_storage.c",
+      "menu/calendar.c",
+      "menu/storage_swap.c",
+      "menu/status_pages.c",
+      "menu/options_menu.c",
+      "menu/house.c",
+      "menu/shop_page.c",
+      "farm_init.c",
+      "world/doors.c",
+      "event/event_rules.c",
+      "event/cue.c",
+      "event/messages.c",
+      "animals/dog.c",
+      "animals/horse.c",
+      "field/pond.c",
+      "people/harvest_sprites.c",
+      "event/milestones.c",
+      "people/family.c",
+      "field/mine.c",
+      "menu/shop_dialogues.c",
+      "field/greenhouse.c",
+      "menu/photo_album.c",
+      "field/fishing.c",
+      "field/field_item_requests.c",
+      "farm_vars.c"
+    ],
+    "gaps": [
+      {
+        "source": "menu/house.c",
+        "section": ".data",
+        "bytes": [
+          51,
+          50
+        ]
+      },
+      {
+        "source": "farm_init.c",
+        "section": ".data",
+        "bytes": [
+          13,
+          10
+        ]
+      },
+      {
+        "source": "event/messages.c",
+        "section": ".data",
+        "bytes": [
+          9,
+          46
+        ]
+      },
+      {
+        "source": "people/harvest_sprites.c",
+        "section": ".data",
+        "bytes": [
+          13,
+          10
+        ]
+      },
+      {
+        "source": "field/greenhouse.c",
+        "section": ".data",
+        "bytes": [
+          116,
+          101
+        ]
+      },
+      {
+        "source": "menu/photo_album.c",
+        "section": ".data",
+        "bytes": [
+          9,
+          48
+        ]
+      },
+      {
+        "source": "field/field_item_requests.c",
+        "section": ".data",
+        "bytes": [
+          9,
+          48
+        ]
+      },
+      {
+        "source": "farm_vars.c",
+        "section": ".data",
+        "bytes": [
+          116,
+          101,
+          9,
+          48,
+          13,
+          10
+        ]
+      }
+    ],
+    "sha1": "664eee540550138d6e3717bb7e1593aeb8fe9d38"
+  },
+  {
+    "name": "15_saveload",
+    "directory": "save_load",
+    "file": "15_saveload.bin",
+    "address": "0x8012DDE8",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "saveload.c"
+    ],
+    "gaps": [
+      {
+        "source": "saveload.c",
+        "section": ".rodata",
+        "bytes": [
+          208
+        ]
+      }
+    ],
+    "sha1": "4a0edd6c2a2f483f831fa5a340fcd3bb085df740"
+  },
+  {
+    "name": "17_GF_MG1",
+    "directory": "minigames/mg1",
+    "file": "17_GF_MG1.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "mg1.c"
+    ],
+    "gaps": [],
+    "sha1": "ebda348cc33ba916f18392890d97144b381f30d9"
+  },
+  {
+    "name": "19_GF_MG2",
+    "directory": "minigames/mg2",
+    "file": "19_GF_MG2.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "mg2.c"
+    ],
+    "gaps": [],
+    "sha1": "a156211b51d61f56019feee3af9428951e9eada4"
+  },
+  {
+    "name": "21_GF_MG3",
+    "directory": "minigames/mg3",
+    "file": "21_GF_MG3.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "mg3.c"
+    ],
+    "gaps": [],
+    "sha1": "fa5869a2df00a34c6ab53261f82a786ba15f3105"
+  },
+  {
+    "name": "23_GF_MG4",
+    "directory": "minigames/mg4",
+    "file": "23_GF_MG4.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "mg4.c"
+    ],
+    "gaps": [],
+    "sha1": "92c84ec83376667cd233a076cefad3232daeaa14"
+  },
+  {
+    "name": "25_GF_MG5",
+    "directory": "minigames/mg5",
+    "file": "25_GF_MG5.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "mg5.c"
+    ],
+    "gaps": [],
+    "sha1": "fb62c8beef6479720e97919dbbf7634050199a9f"
+  },
+  {
+    "name": "27_GF_TITLE",
+    "directory": "title",
+    "file": "27_GF_TITLE.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "title.c"
+    ],
+    "gaps": [],
+    "sha1": "429e3b9eb31def8a2493d4028c28a2a81e048f1a"
+  },
+  {
+    "name": "28_GF_STAFF",
+    "directory": "credits",
+    "file": "28_GF_STAFF.Bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "staff.c"
+    ],
+    "gaps": [],
+    "sha1": "d650ace7fcd46f46fb4da527902579e1c7290633"
+  },
+  {
+    "name": "30_GF_swind",
+    "directory": "debug/settings",
+    "file": "30_GF_swind.bin",
+    "address": "0x8012DDE8",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "swind.c"
+    ],
+    "gaps": [
+      {
+        "source": "swind.c",
+        "section": ".rodata",
+        "bytes": [
+          82,
+          141
+        ]
+      }
+    ],
+    "sha1": "5e3b1cfbd70462400a97491b88e9ebefc1b0f4ba"
+  },
+  {
+    "name": "31_gf_mcard",
+    "directory": "debug/memory_card",
+    "file": "31_gf_mcard.bin",
+    "address": "0x800B7E20",
+    "own_commons": false,
+    "sources": [
+      "header.c",
+      "mcard.c"
+    ],
+    "gaps": [
+      {
+        "source": "mcard.c",
+        "section": ".rodata",
+        "bytes": [
+          135
+        ]
+      }
+    ],
+    "sha1": "c7163f7ae3def37d33b2228c8a4f975c32f6023b"
+  }
+]

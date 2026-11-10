@@ -1,0 +1,98 @@
+{
+  "afile_read_bytes": {
+    "symbol": "LoadAFileEntryRange",
+    "offset": 0
+  },
+  "afile_read_range": {
+    "symbol": "LoadAFileEntryToMemory",
+    "offset": 0
+  },
+  "current_frame": {
+    "symbol": "D_8005E3C0",
+    "offset": 0
+  },
+  "farm_area": {
+    "symbol": "D_8007AFF0",
+    "offset": 0
+  },
+  "farm_section_size": {
+    "symbol": "D_8005E328",
+    "offset": 0
+  },
+  "farm_swind_size": {
+    "symbol": "D_8005E328",
+    "offset": 4
+  },
+  "frame_index": {
+    "symbol": "D_8005E3A4",
+    "offset": 0
+  },
+  "frame_ot_base": {
+    "symbol": "D_8005E3BC",
+    "offset": 0
+  },
+  "frame_records": {
+    "symbol": "D_8005E5E8",
+    "offset": 0
+  },
+  "game_state": {
+    "symbol": "D_8006C838",
+    "offset": 0
+  },
+  "horse_names": {
+    "symbol": "D_80054BC8",
+    "offset": 2784
+  },
+  "input_pad1": {
+    "symbol": "D_8005E3A8",
+    "offset": 0
+  },
+  "input_pad2": {
+    "symbol": "D_8005E3AC",
+    "offset": 0
+  },
+  "loading_data": {
+    "symbol": "D_8005F2E8",
+    "offset": 4864
+  },
+  "memcmp": {
+    "symbol": "bcmp",
+    "offset": 0
+  },
+  "rand_seed": {
+    "symbol": "D_8005E290",
+    "offset": 0
+  },
+  "recipes": {
+    "symbol": "D_80050B58",
+    "offset": 4
+  },
+  "region_base": {
+    "symbol": "D_8005E3B0",
+    "offset": 0
+  },
+  "text_bank": {
+    "symbol": "D_8005175C",
+    "offset": 0
+  },
+  "text_bank_starts": {
+    "symbol": "main_ui_text_table_runtime_offset",
+    "offset": 0
+  },
+  "text_draw_plain": {
+    "symbol": "DrawTextWrapper",
+    "offset": 0
+  },
+  "text_write_weekday": {
+    "symbol": "CopyWeekdayAbbreviation",
+    "offset": 0
+  },
+  "texture_pack_load": {
+    "symbol": "DecodeContainer0DFromStart",
+    "offset": 0
+  },
+  "ui_icon_anim": {
+    "symbol": "D_800A0728",
+    "offset": 0
+  }
+}

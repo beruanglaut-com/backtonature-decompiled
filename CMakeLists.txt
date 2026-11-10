@@ -9,7 +9,7 @@ set(BTN_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 add_custom_target(game ALL
     COMMAND "${BTN_MAKE}" --no-print-directory -C "${BTN_ROOT}" verify
     USES_TERMINAL)
-foreach(target IN ITEMS setup split verify match test check)
+foreach(target IN ITEMS setup split verify overlays afile match test check)
     add_custom_target("${target}"
         COMMAND "${BTN_MAKE}" --no-print-directory -C "${BTN_ROOT}" "${target}"
         USES_TERMINAL)

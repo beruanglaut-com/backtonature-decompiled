@@ -10,10 +10,12 @@ documentation.
 It does **not** grant any right in *Harvest Moon: Back to Nature* itself or in
 the Sony PSY-Q SDK. Copyright in the game, including its program, text,
 graphics, audio and other data, belongs to Marvelous Inc. and its licensors.
-The game is published in North America by Natsume Inc. None of those files is
-included here. Every game-derived file the build needs (`baserom/`, the split
-`asm/`, `src/text/text_bank.json`) is generated locally from the user's own
-copy and is gitignored.
+The game is published in North America by Natsume Inc. Executables, standalone
+assets and SDK files are not included here. Overlay C contains reconstructed
+program tables and embedded text constants; the game's rights still apply to
+those constants. Other game-derived inputs (`baserom/`, the split
+`asm/`, `src/text/text_bank.json`) are generated locally from the user's own
+copy and are gitignored.
 
 ## coalslav/hmbtn-decomp
 
@@ -47,8 +49,20 @@ compiler, naming and translation-unit layout:
   into readable modules. Function bodies were not replaced with reference
   implementations during that restructuring.
 
-All remaining functions were decompiled and matched independently for this
-project.
+The main-executable functions outside the list above were decompiled and matched
+independently for this project.
+
+All **13 overlays** (75 C translation units) under `src/overlays/`, their headers
+under `include/overlays/`, the BSS-layout pass in `tools/overlays/bss.py`, the
+archive tool in `tools/afile.py`, and the archive/link metadata were imported
+from hmbtn-decomp revision `a2dd23e4554154bb34a4c8a09d1a74b4039028dc`.
+Source paths and includes were reorganized by domain, with original compilation
+and link order retained in `config/overlays.json`. Main ABI declarations remain
+in `include/overlays/main/` so they do not replace this project's unity headers.
+
+`tools/overlays/maspsx/` is the donor's unmodified vendored **mkst/maspsx**
+revision `7686f84`, copyright Mark Street, distributed under its own MIT license
+(see `tools/overlays/maspsx/LICENSE` and `UPSTREAM`). It is used only for overlays.
 
 ## PSY-Q interface declarations
 

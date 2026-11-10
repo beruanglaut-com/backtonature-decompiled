@@ -57,7 +57,7 @@ LINKED_C_O := $(addprefix $(BUILD)/,$(LINKED_C:.c=.o))
 CONFIG := config/$(NAME).yaml
 TEXT_BANK := src/text/text_bank.json
 
-.PHONY: all setup split verify match test check forward-check header-check diff fndiff clean distclean
+.PHONY: all setup split verify overlays afile match test check forward-check header-check diff fndiff clean distclean
 all: verify
 
 # ---------------------------------------------------------------------------
@@ -134,7 +134,18 @@ $(LD_SCRIPT): config/linker/$(NAME).ld
 $(TARGET): $(ELF)
 	$(OBJCOPY) -O binary $< $@
 
-verify: require-split $(TARGET)
+overlays: $(ELF)
+	python3 tools/overlays/build.py
+
+# The archive's remaining 19 members are always supplied by the user's disc.
+afile: overlays
+	python3 tools/afile.py unpack --members config/afile_members.txt --bin baserom/A_FILE.BIN --hdt baserom/A_FILE.HDT --out $(BUILD)/afile_original
+	python3 tools/afile.py pack --members config/afile_members.txt --original $(BUILD)/afile_original --built $(BUILD)/overlays --bin $(BUILD)/A_FILE.BIN --hdt $(BUILD)/A_FILE.HDT
+	cmp baserom/A_FILE.BIN $(BUILD)/A_FILE.BIN
+	cmp baserom/A_FILE.HDT $(BUILD)/A_FILE.HDT
+	@echo "OK: A_FILE.BIN and A_FILE.HDT byte-identical"
+
+verify: require-split $(TARGET) overlays
 	@echo "expected: $$(sha1sum $(BASEROM) | cut -d' ' -f1)  (baserom)"
 	@echo "built   : $$(sha1sum $(TARGET)  | cut -d' ' -f1)  (build)"
 	@if cmp -s $(BASEROM) $(TARGET); then \
